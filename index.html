@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хроника 2047: Бункер-14</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt">
+    <header>
+        <div class="title">☢️ ТЕРМИНАЛ БУНКЕРА-14 // <span id="day">ДЕНЬ 1 (2047)</span></div>
+        <div class="stats">
+            <span>👥 <b id="pop">6</b>/<b id="max-pop">8</b></span>
+            <span>🥫 <b id="food">45</b></span>
+            <span>💧 <b id="water">50</b></span>
+            <span>⚡ <b id="power">60</b>%</span>
+            <span>🔩 <b id="scrap">20</b></span>
+            <span>💊 <b id="meds">5</b></span>
+        </div>
+        <div class="sub-stats">
+            <span>Фильтры: <b id="filter">100</b>%</span>
+            <span>Мораль: <b id="morale">75</b>%</span>
+            <span>Радиация снаружи: <b id="rad">4.2</b> Зв/ч</span>
+        </div>
+    </header>
+
+    <div class="event-card" id="event-box">
+        <h3 id="ev-title">Загрузка протокола...</h3>
+        <p id="ev-desc">Инициализация систем жизнеобеспечения.</p>
+        <div class="choices" id="ev-choices"></div>
+    </div>
+
+    <div class="actions">
+        <button onclick="sendExpedition()" id="btn-exp">🧭 Вылазка в пустошь (1 чел.)</button>
+        <button onclick="repairSystems()">🔧 Ремонт фильтров (-5 🔩)</button>
+        <button onclick="rationToggle()" id="btn-ration">🍽️ Паёк: Обычный</button>
+        <button onclick="nextDay()" class="next-btn">⏭️ Завершить сутки</button>
+    </div>
+
+    <div class="tabs">
+        <button class="active" onclick="showTab('crew', this)">👥 Жители</button>
+        <button onclick="showTab('build', this)">🏗️ Отсеки</button>
+        <button onclick="showTab('log', this)">📜 Хроника</button>
+    </div>
+
+    <div id="tab-crew" class="panel active"></div>
+    <div id="tab-build" class="panel"></div>
+    <div id="tab-log" class="panel"></div>
+
+    <div class="footer">
+        <button onclick="resetGame()" class="reset-btn">Сбросить хронику</button>
+    </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
